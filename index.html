@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFICINA FUMAÇA — Auto Repair Service</title>
+<meta name="description" content="Fast & reliable auto repair. Certified technicians, genuine parts, transparent pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ===== contact-quick block (replaces the newsletter form) ===== */
+.contact-quick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.phone-quick{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.22);border-radius:var(--radius-sm);padding:13px 18px;
+  color:#fff;font-weight:600;text-decoration:none;font-size:1rem}
+.phone-quick:hover{border-color:var(--accent);color:var(--accent)}
+.phone-quick svg{display:block}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff}
+.whatsapp-btn:hover{background:#1eb955}
+.whatsapp-btn svg{display:block}
+
+/* ===== Videos page (YouTube iframe players) ===== */
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.video-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);background:var(--navy)}
+.video-card iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+.video-card .v-title{display:block;padding:10px 14px;background:var(--navy-2);
+  color:#fff;font-size:.85rem;font-weight:600}
+@media(max-width:980px){.video-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.video-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#/home" class="brand" aria-label="OFICINA FUMAÇA">
+      <span class="brand-mark">OFICINA</span><span class="brand-accent">FUMAÇA</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a href="#/home" data-route="home">Home</a></li>
+        <li><a href="#/about" data-route="about">About</a></li>
+        <li class="has-drop">
+          <a href="#/services" data-route="services">Services <span class="chev">▾</span></a>
+          <ul class="drop">
+            <li><a href="#/services" data-route="services">Service</a></li>
+            <li><a href="#/service-details" data-route="service-details">Service Details</a></li>
+          </ul>
+        </li>
+        <li class="has-drop">
+          <a href="#/projects" data-route="projects">Pages <span class="chev">▾</span></a>
+          <ul class="drop">
+            <li><a href="#/projects" data-route="projects">Projects</a></li>
+            <li><a href="#/project-details" data-route="project-details">Project Details</a></li>
+            <li><a href="#/pricing" data-route="pricing">Pricing</a></li>
+            <li><a href="#/help-center" data-route="help-center">Help Center</a></li>
+            <li><a href="#/videos" data-route="videos">Videos</a></li>   <!-- was 404 -->
+          </ul>
+        </li>
+        <li><a href="#/contact-us" data-route="contact-us">Contact us</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="phone" href="tel:+13330000000">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2-2c.4-.4 1-.5 1.4-.2 1.2.5 2.5.8 3.8.8.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C12 21 3 12 3 3c0-.6.4-1 1-1h3c.6 0 1 .4 1 1 0 1.3.3 2.6.8 3.8.3.4.2 1-.2 1.4l-2 2z"/></svg>
+        <span data-i18n="phone">+1 (333) 000-0000</span>
+      </a>
+
+      <!-- Language switcher -->
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langCurrent">EN</span> <span class="chev">▾</span>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="menu">
+          <li><button data-lang="en" role="menuitem">🇬🇧 English</button></li>
+          <li><button data-lang="pt" role="menuitem">🇧🇷 Português</button></li>
+          <li><button data-lang="ja" role="menuitem">🇯🇵 日本語</button></li>
+        </ul>
+      </div>
+
+      <a href="#/contact-us" class="btn btn-accent btn-get-started" data-i18n="getStarted">Get Started</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ APP (pages render here) ============ -->
+<main id="app" tabindex="-1"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="js/app.js"></script>
+
+<!-- ============================================================
+     index.html-only overrides:
+       1) Currency  USD → JPY
+       2) Newsletter form → phone (090-6077-5426) + WhatsApp
+       3) 404 page → "Videos" page (YouTube iframe players)
+       4) "Videos" link appended to footer Company links
+       5) Book form: remove email field, Book Now → WhatsApp message
+       6) Footer Location column → mini Google Map + link
+     ============================================================ -->
+<script>
+(function () {
+  /* ---------------- config ---------------- */
+  const RATE          = 148;            // 1 USD ≈ 148 JPY  ← adjust
+  const SYMBOL_ONLY   = false;
+  const PHONE_DISPLAY = "090-6077-5426";
+  const PHONE_TEL     = "+819060775426";
+  const WHATSAPP_URL  = "https://wa.me/819060775426";
+
+  /* Google Maps (no API key needed — classic embed) */
+  const MAP_LAT = 34.9294535, MAP_LNG = 136.9288158, MAP_ZOOM = 16;
+  const MAP_EMBED = "https://maps.google.com/maps?q=" + MAP_LAT + "," + MAP_LNG +
+                    "&z=" + MAP_ZOOM + "&output=embed";
+  const MAP_LINK  = "https://www.google.com/maps/place/Kassivagi+Jidousha+-+Oficina+Fuma%C3%A7a/@34.9324705,136.9226789,16z/data=!4m6!3m5!1s0x6004838b3a04911d:0x555b3108584a421a!8m2!3d34.9294535!4d136.9288158!16s%2Fg%2F11c5_4s29m";
+  const MAP_LABEL = { en:"View on Google Maps", pt:"Ver no Google Maps", ja:"Google マップで見る" };
+
+  /* YouTube video IDs — replace with your own */
+  const VIDEO_IDS = ["dQw4w9WgXcQ","kJQP7kiw5Fk","60ItHLz5WEA","0dsS4jB7r1M","450p7YxWr1I","hTvnvA2f6Yk"];
+  const VIDEOS_LABEL = { en:"Videos", pt:"Vídeos", ja:"動画" };
+  const VIDEOS_INTRO = {
+    en:"Watch our latest repairs, tips and shop life on YouTube.",
+    pt:"Assista nossos reparos, dicas e a vida da oficina no YouTube.",
+    ja:"YouTubeで修理の様子・Tips・店舗の日常を見てください。"
+  };
+  const WA_MSG = {
+    en:"Hello! I'd like to book a repair service.",
+    pt:"Olá! Gostaria de agendar um serviço de reparo.",
+    ja:"こんにちは！修理サービスを予約したいです。"
+  };
+
+  const re = /\$([\d,]+(?:\.\d+)?)/g;
+  const esc = (s) => String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const curLang = () => (typeof lang !== 'undefined' ? lang : 'en');
+
+  /* ---------------- 1) currency ---------------- */
+  function convertText(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      if (!node.nodeValue.includes('$')) return;
+      node.nodeValue = node.nodeValue.replace(re, (m, num) => {
+        const v = parseFloat(num.replace(/,/g, ''));
+        if (SYMBOL_ONLY) return '¥' + num;
+        return '¥' + (v * RATE).toLocaleString('ja-JP', { maximumFractionDigits: 0 });
+      });
+    });
+  }
+
+  /* ---------------- 2) newsletter → phone + WhatsApp ---------------- */
+  function swapNewsletter() {
+    const sec = document.querySelector('#app .newsletter');
+    if (!sec) return;
+    let title = "Contact us";
+    try { const t = T(); if (t && t.contact && t.contact.getInTouch) title = t.contact.getInTouch.title; } catch (e) {}
+    const phoneSvg = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2-2c.4-.4 1-.5 1.4-.2 1.2.5 2.5.8 3.8.8.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C12 21 3 12 3 3c0-.6.4-1 1-1h3c.6 0 1 .4 1 1 0 1.3.3 2.6.8 3.8.3.4.2 1-.2 1.4l-2 2z"/></svg>';
+    const waSvg = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.36c1.45.84 3.1 1.28 4.74 1.28 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 1.67c4.5 0 8.24 3.74 8.24 8.24s-3.74 8.24-8.24 8.24c-1.5 0-2.97-.42-4.24-1.2l-.3-.18-3.12.81.82-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.35c0-4.5 3.74-8.24 8.24-8.24zm-3.6 4.5c-.2 0-.4.05-.6.2-.3.3-.8.8-.8 1.9s.8 2.3 1 2.5c.2.2 1.9 3 4.6 4.1 2.2.9 2.6.8 3 .7.4-.1 1.3-.6 1.5-1.2.2-.6.2-1.1.1-1.2-.1-.1-.4-.2-.8-.4-.4-.2-1-.5-1.2-.2-.2.3-.6.8-.8 1-.1.2-.3.2-.6.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.1-1.1-1.3-1.5-.1-.3.1-.4.2-.5l.4-.5c.1-.2.2-.3.1-.5 0-.2-.7-1.7-1-1.9-.2-.2-.4-.2-.6-.1z"/></svg>';
+    sec.innerHTML =
+      '<div class="container news-inner">' +
+        '<h2>' + esc(title) + '</h2>' +
+        '<div class="contact-quick">' +
+          '<a class="phone-quick" href="tel:' + PHONE_TEL + '">' + phoneSvg + '<span>' + esc(PHONE_DISPLAY) + '</span></a>' +
+          '<a class="btn whatsapp-btn" href="' + WHATSAPP_URL + '" target="_blank" rel="noopener">' + waSvg + '<span>WhatsApp</span></a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- 3) Videos page (iframe players) ---------------- */
+  function videosPage() {
+    const lg = curLang();
+    const title = VIDEOS_LABEL[lg] || "Videos";
+    const intro = VIDEOS_INTRO[lg] || VIDEOS_INTRO.en;
+    let home = "Home";
+    try { const t = T(); if (t && t.breadcrumbHome) home = t.breadcrumbHome; } catch (e) {}
+    const cards = VIDEO_IDS.map((id, i) => {
+      const embed = "https://www.youtube-nocookie.com/embed/" + id;
+      const cap = esc(title) + ' ' + (i + 1);
+      return '<div class="video-card">' +
+        '<iframe src="' + embed + '" title="' + cap + '" loading="lazy" allowfullscreen ' +
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+        'referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+        '<span class="v-title">' + cap + '</span></div>';
+    }).join('');
+    return '<div class="breadcrumb"><div class="container crumbs">' +
+        '<a href="#/home">' + esc(home) + '</a><span class="sep">/</span>' +
+        '<a href="#/videos">' + esc(title) + '</a></div></div>' +
+      '<section class="section"><div class="container">' +
+        '<div class="sec-head"><span class="sec-tag">' + esc(title) + '</span>' +
+          '<h2 class="sec-title">' + esc(title) + '</h2>' +
+          '<p class="sec-text">' + esc(intro) + '</p></div>' +
+        '<div class="video-grid">' + cards + '</div></div></section>';
+  }
+  if (typeof PAGES !== 'undefined') { PAGES.videos = videosPage; PAGES['404'] = videosPage; }
+
+  /* ---------------- 4) footer "Videos" link ---------------- */
+  function addVideosFooterLink() {
+    const footer = document.getElementById('siteFooter');
+    if (!footer) return;
+    let companyUl = null, colCompany = "Company";
+    try { const t = T(); if (t && t.footer && t.footer.colCompany) colCompany = t.footer.colCompany; } catch (e) {}
+    footer.querySelectorAll('.footer-grid > div').forEach(col => {
+      const h = col.querySelector('h3');
+      if (h && h.textContent.trim() === colCompany) companyUl = col.querySelector('ul');
+    });
+    if (!companyUl) return;
+    if (companyUl.querySelector('a[href="#/videos"]')) return;
+    const li = document.createElement('li');
+    const a  = document.createElement('a');
+    a.href = '#/videos';
+    a.textContent = VIDEOS_LABEL[curLang()] || "Videos";
+    li.appendChild(a);
+    companyUl.appendChild(li);
+  }
+
+  /* ---------------- 5) book form: remove email, Book Now → WhatsApp ---------------- */
+  function updateBookForm() {
+    const form = document.querySelector('#app #bookForm');
+    if (!form) return;
+    const emailInput = form.querySelector('input[type="email"]');
+    if (emailInput) { const f = emailInput.closest('.field'); if (f) f.remove(); else emailInput.remove(); }
+    const msg = form.querySelector('[data-msg]');
+    if (msg) msg.remove();
+    const btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    const wa = document.createElement('a');
+    wa.className = 'btn btn-accent';
+    wa.href = '#';
+    wa.textContent = btn.textContent;
+    btn.replaceWith(wa);
+    wa.addEventListener('click', function (e) {
+      e.preventDefault();
+      const get = n => { const el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+      let m = WA_MSG[curLang()] || WA_MSG.en;
+      const name = get('name'), phone = get('phone'), service = get('service'), notes = get('notes');
+      if (name)    m += '\nName: ' + name;
+      if (phone)   m += '\nPhone: ' + phone;
+      if (service) m += '\nService: ' + service;
+      if (notes)   m += '\nNotes: ' + notes;
+      window.open(WHATSAPP_URL + '?text=' + encodeURIComponent(m), '_blank');
+    });
+  }
+
+  /* ---------------- 6) footer Location → mini Google Map ---------------- */
+  function addLocationMap() {
+    const footer = document.getElementById('siteFooter');
+    if (!footer) return;
+    let locCol = null, colLocation = "Location";
+    try { const t = T(); if (t && t.footer && t.footer.colLocation) colLocation = t.footer.colLocation; } catch (e) {}
+    footer.querySelectorAll('.footer-grid > div').forEach(col => {
+      const h = col.querySelector('h3');
+      if (h && h.textContent.trim() === colLocation) locCol = col;
+    });
+    if (!locCol) return;
+    if (locCol.querySelector('.loc-map')) return; // already added
+    const wrap = document.createElement('div');
+    wrap.className = 'loc-map';
+    wrap.innerHTML =
+      '<iframe src="' + MAP_EMBED + '" loading="lazy" title="Map" ' +
+      'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
+      '<a href="' + MAP_LINK + '" target="_blank" rel="noopener">' +
+        esc(MAP_LABEL[curLang()] || MAP_LABEL.en) + '</a>';
+    locCol.appendChild(wrap); // mini-map under the address list
+  }
+
+  /* ---------------- wrap render + renderFooter ---------------- */
+  const origRender = window.render;
+  if (typeof origRender === 'function') {
+    window.render = function () {
+      origRender();
+      const app    = document.getElementById('app');
+      const footer = document.getElementById('siteFooter');
+      if (app)    convertText(app);
+      if (footer) convertText(footer);
+      swapNewsletter();
+      addVideosFooterLink();
+      updateBookForm();
+      addLocationMap();
+    };
+  }
+})();
+</script>
+</body>
+</html>
